@@ -31,6 +31,14 @@ async function main() {
     assert.equal(cuerpo, '## Resumen\nTexto.');
   });
 
+  await test('parsearFrontmatter: acepta saltos de línea CRLF (Windows) y devuelve el cuerpo con LF', () => {
+    const md = '---\r\ntitle: Una nota\r\ntags: [a, b]\r\n---\r\n\r\n## Resumen\r\n```r\r\nx <- 1\r\n```';
+    const { meta, cuerpo } = parsearFrontmatter(md);
+    assert.equal(meta.title, 'Una nota');
+    assert.deepEqual(meta.tags, ['a', 'b']);
+    assert.equal(cuerpo, '## Resumen\n```r\nx <- 1\n```');
+  });
+
   await test('parsearFrontmatter: sin frontmatter devuelve meta vacía y el markdown completo', () => {
     const md = '## Resumen\nTexto.';
     const { meta, cuerpo } = parsearFrontmatter(md);
