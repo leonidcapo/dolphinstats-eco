@@ -37,6 +37,7 @@
   }
 
   function parsearFrontmatter(markdown) {
+    markdown = markdown.replace(/\r\n?/g, '\n'); // notas con saltos de Windows (CRLF)
     var lineas = markdown.split('\n');
     if (lineas[0] !== '---') {
       return { meta: {}, cuerpo: markdown };
